@@ -1,0 +1,105 @@
+/* Le site d'Escadrille en vue, aux couleurs du jeu (Ecran/Style.swift). Écrit à la main ; les pages viennent de tools/site.py. */
+:root{--creme:#FAF2DE;--creme2:#EDE2C4;--marine:#17294D;--nuit:#0E1A33;--rouge:#D62921;--rouge2:#8F1414;--or:#F0B63A;--gris:#4D5871}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--marine);font:1.0625rem/1.55 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;height:auto;display:block}
+a{color:var(--rouge2)}
+a:focus-visible,summary:focus-visible,.vues:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.8rem,5vw,2.6rem);font-weight:800}
+h3{font-size:1.2rem;font-weight:800}
+p{margin:.5rem 0 0;text-wrap:pretty}
+.menu{font-size:.95rem;opacity:.8}
+section{max-width:1080px;margin:0 auto}
+.large{max-width:1032px;margin:0 auto}
+section{padding:72px 24px}
+
+.suggestion{display:block;padding:12px 24px;background:var(--or);color:var(--nuit);text-align:center;font-weight:700;text-decoration:none}
+.barre{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:10px max(16px,calc((100% - 1032px)/2));background:var(--nuit);color:var(--creme)}
+.marque{display:flex;align-items:center;gap:10px;min-height:44px;color:inherit;font-weight:800;text-decoration:none;white-space:nowrap}
+.marque img{border-radius:9px}
+.langues{display:flex;margin:0 -8px}
+.langues a{display:grid;place-items:center;min-width:42px;min-height:44px;color:inherit;font-size:.9rem;font-weight:700;text-decoration:none;opacity:.75}
+.langues a:hover{opacity:1}
+.langues a[aria-current]{opacity:1;color:var(--or)}
+
+/* Le ciel : le téléphone vole dedans */
+.ciel{max-width:none;background:linear-gradient(var(--nuit),#234a80 62%,#4f8fc9);color:var(--creme);padding:48px 24px 0;overflow:hidden}
+.ciel .large{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.ciel h1{font-size:clamp(2.7rem,8.4vw,5rem);font-weight:900;letter-spacing:-.02em}
+.accroche{font-size:clamp(1.25rem,3vw,1.6rem);font-weight:700;line-height:1.3;color:#FFD988}
+.mots{padding-bottom:64px;max-width:34rem}
+.telephone{justify-self:center;width:min(330px,78vw);padding:10px 10px 0;margin-bottom:-90px;border-radius:52px 52px 0 0;background:#060c1a;box-shadow:0 0 0 2px #3a5480,0 30px 80px #0008}
+.telephone video{width:100%;border-radius:42px 42px 0 0;background:var(--nuit)}
+.bientot,.bouton{display:inline-block;margin:24px 0 0;padding:14px 26px;border-radius:16px;font-weight:800;font-size:1.1rem}
+.bientot{border:2px solid var(--or);color:#FFD988}
+.bouton{background:var(--rouge);color:#fff;text-decoration:none;box-shadow:0 5px 0 var(--rouge2)}
+.bouton:active{transform:translateY(3px);box-shadow:0 2px 0 var(--rouge2)}
+.bouton[hidden]{display:none}
+
+.gestes,.plus{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:32px}
+.gestes{grid-template-columns:repeat(3,1fr);counter-reset:n}
+.gestes li{padding-top:20px;border-top:4px solid var(--rouge)}
+.plus{grid-template-columns:repeat(2,1fr);gap:32px 56px}
+.plus h3{color:var(--rouge2)}
+
+/* La route de la campagne, comme sur la carte du jeu : des étapes reliées par un pointillé */
+.route{max-width:none;background:var(--marine);color:var(--creme)}
+.intro{max-width:40rem}
+.route ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:36px 0}
+.route li{position:relative;text-align:center;padding:0 8px;font-weight:700;line-height:1.25}
+.route li::before{content:"";position:absolute;top:74px;left:calc(-50% + 78px);width:calc(100% - 156px);border-top:4px dotted #fff8}
+.route li:nth-child(5n+1)::before{display:none}
+.route li img{position:relative;width:148px;margin:0 auto 6px}
+.route li:nth-child(even){transform:translateY(18px)}
+
+.pleine{max-width:none;padding-left:0;padding-right:0}
+.pleine h2{max-width:1080px;margin:0 auto;padding:0 24px}
+.vues{display:flex;gap:22px;overflow-x:auto;padding:32px max(24px,calc((100% - 1032px)/2)) 20px;scroll-snap-type:x proximity}
+.vues figure{flex:0 0 min(250px,64vw);margin:0;scroll-snap-align:center}
+.vues img{border-radius:30px;border:5px solid var(--nuit)}
+.vues figcaption{margin-top:12px;text-align:center;font-weight:700;line-height:1.3}
+
+.honnete ul{list-style:none;margin:24px 0 0;padding:0;font-size:clamp(1.15rem,3vw,1.45rem);font-weight:700}
+.honnete li{padding:14px 0;border-top:2px solid var(--creme2)}
+.honnete li:last-child{border-bottom:2px solid var(--creme2)}
+
+footer{background:var(--nuit);color:var(--creme);padding:32px 24px 44px;text-align:center}
+footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:700}
+footer p{font-size:.9rem;opacity:.8}
+
+.texte{max-width:46rem;margin:0 auto;padding:56px 24px 80px;overflow-wrap:break-word}
+.texte h1,.toutes h2{font-size:clamp(1.7rem,6vw,2.8rem);font-weight:900;hyphens:auto}
+.texte h3{margin-top:30px}
+.toutes article+article{margin-top:64px;padding-top:48px;border-top:4px dotted var(--marine)}
+details{border-bottom:2px solid var(--creme2)}
+h1+details{margin-top:28px;border-top:2px solid var(--creme2)}
+summary{cursor:pointer;padding:16px 0;font-weight:800;font-size:1.1rem}
+details p{margin:0 0 20px}
+
+/* La page qui reçoit un défi */
+.defi{min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:linear-gradient(var(--nuit),#234a80);color:var(--creme);text-align:center}
+.defi main{padding:32px 24px;max-width:32rem}
+.defi .ecusson{margin:0 auto 12px;border-radius:44px}
+.defi h1{font-size:clamp(2rem,8vw,2.8rem);font-weight:900}
+.defi .vol{font-size:1.15rem;font-weight:700;color:#FFD988}
+.defi .score strong{display:block;font-size:clamp(2.8rem,14vw,4.4rem);line-height:1.1;font-variant-numeric:tabular-nums}
+.defi .score:has(strong:empty){display:none}
+.defi .lien{color:inherit;font-weight:700}
+
+@media(max-width:760px){
+section{padding:52px 20px}
+.ciel{padding:32px 20px 0}
+.ciel .large{grid-template-columns:1fr;gap:0}
+.mots{padding-bottom:36px}
+.telephone{margin-bottom:-60px}
+.gestes,.plus{grid-template-columns:1fr;gap:26px}
+.route ol{grid-template-columns:repeat(2,1fr);gap:28px 0}
+.route li::before,.route li:nth-child(5n+1)::before{display:block;top:66px;left:calc(-50% + 68px);width:calc(100% - 136px)}
+.route li:nth-child(odd)::before{display:none}
+.route li img{width:132px}
+.pleine{padding-left:0;padding-right:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

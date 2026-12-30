@@ -54,6 +54,12 @@ section{padding:72px 24px}
 .route li img{position:relative;width:148px;margin:0 auto 6px}
 .route li:nth-child(even){transform:translateY(18px)}
 
+.deux{display:grid;grid-template-columns:5fr 7fr;gap:48px;align-items:center}
+.paire{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.paire figure{margin:0}
+.paire img{width:100%;height:auto;border-radius:22px}
+.paire figcaption{margin-top:10px;text-align:center;font-weight:700}
+
 .pleine{max-width:none;padding-left:0;padding-right:0}
 .pleine h2{max-width:1080px;margin:0 auto;padding:0 24px}
 .vues{display:flex;gap:22px;overflow-x:auto;padding:32px max(24px,calc((100% - 1032px)/2)) 20px;scroll-snap-type:x proximity}
@@ -97,7 +103,7 @@ section{padding:52px 20px}
 .ciel .large{grid-template-columns:1fr;gap:0}
 .mots{padding-bottom:36px}
 .telephone{margin-bottom:-60px}
-.gestes,.plus{grid-template-columns:1fr;gap:26px}
+.gestes,.plus,.deux{grid-template-columns:1fr;gap:26px}
 .route ol{grid-template-columns:repeat(2,1fr);gap:28px 0}
 .route li::before,.route li:nth-child(5n+1)::before{display:block;top:66px;left:calc(-50% + 68px);width:calc(100% - 136px)}
 .route li:nth-child(odd)::before{display:none}
